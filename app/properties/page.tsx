@@ -50,7 +50,10 @@ export default async function PropertiesPage({ searchParams }: Props) {
           initialFiltersOpen={advanced !== undefined}
         />
       </main>
-      <RecommendedProperties properties={recommended} />
+      <RecommendedProperties
+        properties={recommended}
+        cardWidth="w-[62%] sm:w-[calc(33.333%-16px)] lg:w-[calc(20%-19.2px)]"
+      />
       <SiteFooter />
     </div>
   );
