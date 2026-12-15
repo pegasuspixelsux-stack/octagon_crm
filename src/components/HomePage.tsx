@@ -266,7 +266,7 @@ export default function CoastalWebHome({
                   {slide.tagline}
                 </p>
               </div>
-              <div className="w-full md:w-auto md:pr-16">
+              <div className="hidden md:block md:w-auto md:pr-16">
                 <a
                   href="#contact"
                   className="flex md:inline-flex w-full md:w-auto justify-center items-center space-x-2 bg-white text-black px-6 py-3 rounded-full text-sm font-medium hover:bg-white/90 transition-all"
