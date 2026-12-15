@@ -745,7 +745,7 @@ export default function CoastalWebHome({
       {/* --- MOBILE FLOATING BOTTOM NAV --- */}
       <nav
         aria-label="Navegación principal"
-        className="md:hidden fixed left-4 right-4 bottom-[calc(max(1rem,env(safe-area-inset-bottom))-5px)] z-50 rounded-full bg-white/20 backdrop-blur-xl backdrop-saturate-150 shadow-[0_8px_32px_rgba(16,15,21,0.25),inset_0_1px_0_rgba(255,255,255,0.45)] border border-white/40"
+        className="md:hidden fixed left-4 right-4 bottom-[calc(max(1rem,env(safe-area-inset-bottom))-10px)] z-50 rounded-full bg-white/20 backdrop-blur-xl backdrop-saturate-150 shadow-[0_8px_32px_rgba(16,15,21,0.25),inset_0_1px_0_rgba(255,255,255,0.45)] border border-white/40"
       >
         <ul className="grid grid-cols-5 h-16 px-2">
           {[
