@@ -358,7 +358,7 @@ export default function CoastalWebHome({
       </section>
 
       {/* --- PROPERTY GRID (3 columns x 3 rows) --- */}
-      <section aria-label="Propiedades" className="px-6 max-w-[1440px] mx-auto py-4 md:py-6">
+      <section aria-label="Propiedades" className="px-6 max-w-[1440px] mx-auto pt-6 pb-4 md:py-6">
         <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
           {properties.slice(0, 9).map((p) => {
             const cardClass = 'group block';
