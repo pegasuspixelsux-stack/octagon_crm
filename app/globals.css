@@ -89,6 +89,14 @@
   .marquee-track { animation: none; }
 }
 
+/* Homepage hero height: phone 85vh, installed home-screen app 90vh, tablet square, desktop 80vh. */
+.hero-height { height: 85vh; }
+@media (min-width: 768px) { .hero-height { height: auto; aspect-ratio: 1 / 1; } }
+@media (min-width: 1024px) { .hero-height { height: 80vh; aspect-ratio: auto; } }
+@media (display-mode: standalone) and (max-width: 1023px) { .hero-height { height: 90vh; } }
+/* iOS Safari home-screen apps (set from navigator.standalone, see HomePage) */
+@media (max-width: 1023px) { html[data-standalone="true"] .hero-height { height: 90vh; } }
+
 body {
   background: var(--background);
   color: var(--foreground);

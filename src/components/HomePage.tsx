@@ -185,6 +185,13 @@ export default function CoastalWebHome({
   };
 
   // Auto-advance slideshow every 6 seconds
+  // iOS Safari reports home-screen launches through navigator.standalone (CSS display-mode covers the rest).
+  useEffect(() => {
+    if ((window.navigator as Navigator & { standalone?: boolean }).standalone === true) {
+      document.documentElement.dataset.standalone = 'true';
+    }
+  }, []);
+
   useEffect(() => {
     if (slides.length < 2) return;
     const timer = setInterval(() => {
@@ -232,7 +239,7 @@ export default function CoastalWebHome({
       </div>
 
       {/* --- HERO SLIDESHOW (5-slide full-width) --- */}
-      <section className="relative w-full h-[75vh] md:h-auto md:aspect-square lg:aspect-auto lg:h-screen overflow-hidden">
+      <section className="hero-height relative w-full overflow-hidden">
         {slides.map((slide, index) => (
           <div
             key={slide.id}
