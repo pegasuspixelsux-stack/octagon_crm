@@ -145,7 +145,7 @@ export default function PropertyContactCard({ property }: { property: Property }
             <button
               type="submit"
               disabled={state === 'sending'}
-              className="w-full bg-lavender-grey-950 text-white py-3.5 rounded-xl text-sm font-medium hover:bg-lavender-grey-800 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+              className="w-full bg-pacific-blue-800 text-white py-3.5 rounded-xl text-sm font-medium hover:bg-pacific-blue-700 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
             >
               <span>{state === 'sending' ? 'Enviando…' : 'Solicitar información'}</span>
               <Send className="w-4 h-4" />

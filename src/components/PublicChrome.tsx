@@ -18,7 +18,7 @@ export function PublicHeader() {
         </nav>
         <Link
           href="/#contact"
-          className="bg-[#1D1D1F] text-white text-xs font-medium px-4 py-2 rounded-full hover:bg-[#333336] transition-all"
+          className="bg-pacific-blue-800 text-white text-xs font-medium px-4 py-2 rounded-full hover:bg-pacific-blue-700 transition-all"
         >
           Visita privada
         </Link>

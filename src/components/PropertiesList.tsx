@@ -96,12 +96,12 @@ export default function PropertiesList({
             aria-expanded={filtersOpen}
             aria-controls="search-filters"
             className={`md:hidden relative shrink-0 w-11 h-11 rounded-full flex items-center justify-center transition-colors ${
-              filtersOpen ? 'bg-[#1D1D1F] text-white' : 'bg-[#F5F5F7] text-[#1D1D1F]'
+              filtersOpen ? 'bg-pacific-blue-800 text-white' : 'bg-[#F5F5F7] text-[#1D1D1F]'
             }`}
           >
             <SlidersHorizontal className="w-4 h-4" />
             {hasActiveFilters && !filtersOpen && (
-              <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-[#1D1D1F] ring-2 ring-white" />
+              <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-pacific-blue-800 ring-2 ring-white" />
             )}
           </button>
         </div>
@@ -159,7 +159,7 @@ export default function PropertiesList({
             <button
               type="button"
               onClick={() => { setZoneFilter(''); setPage(1); }}
-              className="bg-[#1D1D1F] text-white rounded-full px-4 py-2.5"
+              className="bg-pacific-blue-800 text-white rounded-full px-4 py-2.5"
               aria-label={`Quitar zona ${zoneFilter}`}
             >
               Zona: {zoneFilter} ×

@@ -94,7 +94,7 @@ export default function PropertyCarousel({ photos, title }: { photos: PropertyPh
           </>
         )}
 
-        <span className="absolute bottom-4 left-4 bg-lavender-grey-950/60 backdrop-blur-md text-white text-xs font-medium px-3 py-1.5 rounded-full">
+        <span className="absolute bottom-4 left-4 bg-pacific-blue-900/60 backdrop-blur-md text-white text-xs font-medium px-3 py-1.5 rounded-full">
           {index + 1} / {count}
         </span>
         <button
