@@ -17,7 +17,11 @@ export default function FitWordmark({ text, visible = 0.75 }: { text: string; vi
       const BASE = 100;
       word.current.style.fontSize = `${BASE}px`;
       const wordWidth = word.current.getBoundingClientRect().width;
-      if (wordWidth > 0) setSize((BASE * box.current.clientWidth) / wordWidth);
+      if (wordWidth <= 0) return;
+      const next = (BASE * box.current.clientWidth) / wordWidth;
+      // Restore the real size right away: React won't re-apply an unchanged font size after the 100px probe.
+      word.current.style.fontSize = `${next}px`;
+      setSize(next);
     };
     fit();
     const observer = new ResizeObserver(fit);
