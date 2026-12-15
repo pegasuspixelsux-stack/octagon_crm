@@ -9,7 +9,6 @@ import { whatsappUrl } from '@/src/utils/format';
 import { zones } from '@/src/lib/zones';
 import SiteFooter from '@/src/components/SiteFooter';
 import PropertyImage from '@/src/components/PropertyImage';
-import RecommendedProperties from '@/src/components/RecommendedProperties';
 import {
   ArrowUpRight,
   Waves,
@@ -152,11 +151,6 @@ export default function CoastalWebHome({
   const [currentSlide, setCurrentSlide] = useState(0);
   const [slides] = useState<HeroSlide[]>(initialSlides.length ? initialSlides : fallbackSlides);
   const [properties] = useState<HomeProperty[]>(initialProperties.length ? initialProperties : fallbackProperties);
-  // Featured listings first; if none are marked, show the first few so the row is never empty.
-  const featuredProperties = (() => {
-    const featured = properties.filter((p) => p.featured);
-    return (featured.length ? featured : properties).slice(0, 10);
-  })();
   const [showMoreZones, setShowMoreZones] = useState(false);
   const [lead, setLead] = useState({ name: '', email: '', property: '', message: '' });
   const [leadState, setLeadState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
@@ -409,15 +403,6 @@ export default function CoastalWebHome({
           })}
         </ul>
       </section>
-
-      {/* --- PROPIEDADES DESTACADAS --- */}
-      <RecommendedProperties
-        properties={featuredProperties}
-        eyebrow="Selección del equipo"
-        title="Propiedades destacadas"
-        maxWidth="max-w-[1440px]"
-        className="pt-16 md:pt-24 pb-16 md:pb-24"
-      />
 
       {/* --- SCROLLING STRIP --- */}
       <section
