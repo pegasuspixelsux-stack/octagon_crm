@@ -80,57 +80,42 @@ export default function RecommendedProperties({
         onScroll={update}
         className="flex gap-6 overflow-x-auto snap-x snap-mandatory pb-2 -mx-6 px-6 scroll-px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
-        {properties.map((p) => {
-          const cardClass =
-            'group relative aspect-square rounded-2xl overflow-hidden bg-lavender-grey-100 flex flex-col justify-end p-4 transition-transform duration-500 hover:-translate-y-1';
-          const content = (
-            <>
-              <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-105">
-                <PropertyImage
-                  src={p.image}
-                  alt={`${p.title}, ${p.location}`}
-                  variant="card"
-                  sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 58vw"
-                />
-              </div>
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-              <div className="absolute top-3 left-3 right-3 flex items-center justify-between z-10">
-                <span className="bg-white/90 backdrop-blur-md text-black text-[11px] font-semibold px-2.5 py-1 rounded-full shadow-sm">
+        {properties.map((p) => (
+          <li key={p.id} className="snap-start shrink-0 w-[82%] sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]">
+            {/* Plain anchor on purpose: a full page load works on every browser, including iPhones. */}
+            <a href={p.href ?? '/properties'} aria-label={`Ver ${p.title}`} className="group block">
+              <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-lavender-grey-100">
+                <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-105">
+                  <PropertyImage
+                    src={p.image}
+                    alt={`${p.title}, ${p.location}`}
+                    variant="card"
+                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 82vw"
+                  />
+                </div>
+                <span className="absolute top-4 left-4 bg-white/90 backdrop-blur-md text-black text-xs font-semibold px-3 py-1 rounded-full shadow-sm">
                   {p.price}
                 </span>
-                <span className="w-7 h-7 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white flex items-center justify-center group-hover:bg-white group-hover:text-black transition-all">
-                  <ArrowUpRight className="w-3.5 h-3.5" />
+                <span className="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white flex items-center justify-center group-hover:bg-white group-hover:text-black transition-all">
+                  <ArrowUpRight className="w-4 h-4" />
                 </span>
               </div>
-              <div className="relative z-10 text-white">
-                <p className="text-[10px] text-white/70 font-medium tracking-wide uppercase mb-1">{p.location}</p>
-                <h3 className="text-base font-semibold tracking-tight mb-2 leading-snug">{p.title}</h3>
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-2 border-t border-white/20 text-[10px] text-white/80 font-medium">
-                  <div className="flex items-center space-x-1">
-                    <Bed className="w-3 h-3" />
-                    <span>{p.beds} Dorm.</span>
-                  </div>
-                  <div className="flex items-center space-x-1">
-                    <Bath className="w-3 h-3" />
-                    <span>{p.baths} Baños</span>
-                  </div>
-                  <div className="flex items-center space-x-1">
-                    <Maximize className="w-3 h-3" />
-                    <span>{p.area}</span>
-                  </div>
+              <div className="pt-4">
+                <p className="text-[11px] text-lavender-grey-600 font-medium tracking-wide uppercase mb-1">{p.location}</p>
+                <h3 className="text-lg font-semibold tracking-tight leading-snug">{p.title}</h3>
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-3 pt-3 border-t border-lavender-grey-950/5 text-xs text-lavender-grey-600 font-medium">
+                  {p.beds > 0 && (
+                    <div className="flex items-center gap-1.5"><Bed className="w-3.5 h-3.5" /><span>{p.beds} Dorm.</span></div>
+                  )}
+                  {p.baths > 0 && (
+                    <div className="flex items-center gap-1.5"><Bath className="w-3.5 h-3.5" /><span>{p.baths} Baños</span></div>
+                  )}
+                  <div className="flex items-center gap-1.5"><Maximize className="w-3.5 h-3.5" /><span>{p.area}</span></div>
                 </div>
               </div>
-            </>
-          );
-          return (
-            <li key={p.id} className="snap-start shrink-0 w-[58%] sm:w-[calc(33.333%-16px)] lg:w-[calc(20%-19.2px)]">
-              {/* Plain anchor on purpose: a full page load works on every browser, including iPhones. */}
-              <a href={p.href ?? '/properties'} aria-label={`Ver ${p.title}`} className={cardClass}>
-                {content}
-              </a>
-            </li>
-          );
-        })}
+            </a>
+          </li>
+        ))}
       </ul>
     </section>
   );
