@@ -6,6 +6,7 @@ import { getProperty, getSimilarProperties } from '@/src/services/dbService';
 import type { Property } from '@/src/types/firestore';
 import { formatPriceWithCode, operationLabels, typeLabels } from '@/src/utils/format';
 import { IK, ikUrl } from '@/src/utils/imagekit';
+import { sampleProperties } from '@/src/data/sampleProperties';
 import PropertyCarousel from '@/src/components/PropertyCarousel';
 import PropertyContactCard from '@/src/components/PropertyContactCard';
 import { PublicHeader } from '@/src/components/PublicChrome';
@@ -17,7 +18,16 @@ type Props = { params: Promise<{ id: string }> };
 // Shared by generateMetadata and the page so the property is only fetched once per request.
 // Only `active` properties are publicly readable: Firestore rejects reads of anything else,
 // which we treat the same as "not found".
+/** Demo listings (`sample-1`…) shown on the homepage when the database has no active properties. */
+function sampleProperty(id: string): Property | null {
+  const match = /^sample-(\d+)$/.exec(id);
+  const data = match ? sampleProperties[Number(match[1]) - 1] : undefined;
+  return data ? { ...data, id, agentId: '', createdAt: 0, updatedAt: 0 } : null;
+}
+
 const loadProperty = cache(async (id: string): Promise<Property | null> => {
+  const sample = sampleProperty(id);
+  if (sample) return sample;
   try {
     const property = await getProperty(id);
     return property && property.status === 'active' ? property : null;
@@ -66,7 +76,12 @@ export default async function PropertyPage({ params }: Props) {
   if (!property) notFound();
 
   // A failure here must never break the page, so fall back to no suggestions.
-  const similar = await getSimilarProperties(property).catch(() => []);
+  const similar = property.id.startsWith('sample-')
+    ? sampleProperties
+        .map((_, i) => sampleProperty(`sample-${i + 1}`)!)
+        .filter((sp) => sp.id !== property.id)
+        .slice(0, 4)
+    : await getSimilarProperties(property).catch(() => []);
 
   const p = property;
   const place = [p.location.neighborhood, p.location.city].filter(Boolean).join(', ') || p.location.country;

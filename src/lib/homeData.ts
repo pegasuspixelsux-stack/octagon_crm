@@ -88,7 +88,7 @@ export async function loadHomeData(): Promise<{ properties: HomeProperty[]; slid
 }
 
 // --- PROPIEDADES DE EJEMPLO (se muestran si no hay datos) ---
-export const fallbackProperties: HomeProperty[] = [
+const sampleCards: HomeProperty[] = [
   {
     id: 1,
     title: "Villa Horizonte",
@@ -180,3 +180,6 @@ export const fallbackProperties: HomeProperty[] = [
     image: "https://images.unsplash.com/photo-1600573472550-8090b5e0745e?q=80&w=800&auto=format&fit=crop",
   },
 ];
+
+/** Sample listings open their own demo detail page (`/properties/sample-N`). */
+export const fallbackProperties: HomeProperty[] = sampleCards.map((c) => ({ ...c, href: `/properties/sample-${c.id}` }));
