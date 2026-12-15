@@ -8,8 +8,14 @@ import { fallbackProperties, type HeroSlide, type HomeProperty } from '@/src/lib
 import { whatsappUrl } from '@/src/utils/format';
 import { zones } from '@/src/lib/zones';
 import SiteFooter from '@/src/components/SiteFooter';
+import PropertyImage from '@/src/components/PropertyImage';
+import RecommendedProperties from '@/src/components/RecommendedProperties';
 import {
   ArrowUpRight,
+  Waves,
+  Bath,
+  Bed,
+  Maximize,
   MapPin,
   Mail,
   Phone,
@@ -146,6 +152,11 @@ export default function CoastalWebHome({
   const [currentSlide, setCurrentSlide] = useState(0);
   const [slides] = useState<HeroSlide[]>(initialSlides.length ? initialSlides : fallbackSlides);
   const [properties] = useState<HomeProperty[]>(initialProperties.length ? initialProperties : fallbackProperties);
+  // Featured listings first; if none are marked, show the first few so the row is never empty.
+  const featuredProperties = (() => {
+    const featured = properties.filter((p) => p.featured);
+    return (featured.length ? featured : properties).slice(0, 10);
+  })();
   const [showMoreZones, setShowMoreZones] = useState(false);
   const [lead, setLead] = useState({ name: '', email: '', property: '', message: '' });
   const [leadState, setLeadState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
@@ -184,20 +195,20 @@ export default function CoastalWebHome({
 
 
   return (
-    <div className="min-h-screen bg-[#FBFBFD] text-[#1D1D1F] selection:bg-[#000000] selection:text-[#FFFFFF] font-sans antialiased">
+    <div className="min-h-screen bg-lavender-grey-50 text-lavender-grey-950 selection:bg-lavender-grey-950 selection:text-white font-sans antialiased">
 
       {/* --- NAVIGATION --- */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-[#FBFBFD]/80 backdrop-blur-md border-b border-[#000000]/5">
-        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-          <span className="font-semibold text-lg tracking-tight">Coastal.</span>
-          <nav className="hidden md:flex items-center space-x-8 text-sm text-[#515154]">
-            <Link href="/properties" className="hover:text-[#1D1D1F] transition-colors">Propiedades</Link>
-            <a href="#vision" className="hover:text-[#1D1D1F] transition-colors">Nosotros</a>
-            <a href="#contact" className="hover:text-[#1D1D1F] transition-colors">Contacto</a>
+      <header className="fixed top-0 left-0 right-0 z-50 bg-lavender-grey-50/80 backdrop-blur-md border-b border-lavender-grey-950/5">
+        <div className="max-w-[1440px] mx-auto px-6 h-16 flex items-center justify-between">
+          <span className="inline-flex items-center gap-2 font-semibold text-lg tracking-tight"><Waves className="w-5 h-5 text-pacific-blue-600" aria-hidden="true" />Coastal.</span>
+          <nav className="hidden md:flex items-center space-x-8 text-sm text-lavender-grey-600">
+            <Link href="/properties" className="hover:text-lavender-grey-950 transition-colors">Propiedades</Link>
+            <a href="#vision" className="hover:text-lavender-grey-950 transition-colors">Nosotros</a>
+            <a href="#contact" className="hover:text-lavender-grey-950 transition-colors">Contacto</a>
           </nav>
           <a
             href="#contact"
-            className="bg-[#1D1D1F] text-[#FFFFFF] text-xs font-medium px-4 py-2 rounded-full hover:bg-[#333336] transition-all"
+            className="bg-periwinkle-600 text-white text-xs font-medium px-4 py-2 rounded-full hover:bg-periwinkle-700 transition-all"
           >
             Visita privada
           </a>
@@ -206,7 +217,7 @@ export default function CoastalWebHome({
 
       {/* --- ZONES STRIP (transparent, horizontally scrolling) --- */}
       <div className="fixed top-16 left-0 right-0 z-40 bg-black/20 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-6 flex gap-6 overflow-x-auto py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="max-w-[1440px] mx-auto px-6 flex gap-6 overflow-x-auto py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {zones.map((zone) => (
             <a
               key={zone.name}
@@ -220,7 +231,7 @@ export default function CoastalWebHome({
       </div>
 
       {/* --- HERO SLIDESHOW (5-slide full-width) --- */}
-      <section className="relative w-full h-[80vh] md:h-auto md:aspect-square lg:aspect-auto lg:h-screen overflow-hidden">
+      <section className="relative w-full h-[90vh] md:h-auto md:aspect-square lg:aspect-auto lg:h-screen overflow-hidden">
         {slides.map((slide, index) => (
           <div
             key={slide.id}
@@ -240,7 +251,7 @@ export default function CoastalWebHome({
             </div>
 
             {/* Content Container */}
-            <div className="relative max-w-7xl mx-auto h-full px-6 flex flex-col justify-end md:flex-row md:items-end gap-8 pb-8 md:pb-14 items-start text-left text-white">
+            <div className="relative max-w-[1440px] mx-auto h-full px-6 flex flex-col justify-end md:flex-row md:items-end gap-8 pb-8 md:pb-14 items-start text-left text-white">
               <div className="max-w-2xl md:mr-auto transform transition-all duration-700 translate-y-0">
                 <div className="flex items-center space-x-2 text-white/80 text-sm font-medium tracking-wide mb-3 uppercase">
                   <MapPin className="w-4 h-4" />
@@ -299,45 +310,137 @@ export default function CoastalWebHome({
         </div>
       </section>
 
-      {/* --- INTRO --- */}
-      <section className="pt-28 md:pt-40 pb-12 md:pb-20 px-6 max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-20 items-stretch">
-          <div className="flex flex-col justify-between gap-8">
-            <div className="space-y-4">
-              <h2 className="text-xs uppercase tracking-widest text-[#515154] font-semibold">Vivir en Punta del Este</h2>
-              <p className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight">
-                Casas de autor, elegidas con criterio.
-              </p>
-            </div>
-            <Link
-              href="/properties"
-              className="inline-flex items-center space-x-2 text-sm font-medium text-[#1D1D1F] hover:text-[#515154] transition-colors"
-            >
-              <span>Ver todas las propiedades</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </Link>
-          </div>
-          <div className="space-y-5 text-[#515154] font-light leading-relaxed md:pt-8">
-            <p>
-              Desde Punta del Este hasta José Ignacio, representamos una colección acotada de
-              residencias de diseño excepcional, con entorno y privacidad únicos. Cada casa se
-              elige tanto por cómo se asienta en el paisaje como por su arquitectura, desde
-              refugios entre las dunas hasta casas tranquilas a pasos del mar.
-            </p>
-            <p>
-              Explore las zonas, recorra todas las propiedades o solicite una presentación
-              privada. Trabajamos con un número limitado de clientes a la vez, para que cada
-              búsqueda y cada venta reciba nuestra atención personal desde la primera
-              conversación hasta la escritura.
-            </p>
-          </div>
+      {/* --- SEARCH BOX --- */}
+      <section className="hidden md:block px-6 max-w-[1440px] mx-auto py-6">
+        <form
+          action="/properties"
+          method="get"
+          role="search"
+          className="bg-white rounded-2xl shadow-lg border border-lavender-grey-950/5 p-3 md:p-4 text-sm"
+        >
+          <h2 className="text-xl md:text-2xl font-semibold tracking-tight text-lavender-grey-950">Busque o explore su próxima casa frente al mar</h2>
+          <div id="home-search-fields" className="grid grid-cols-2 md:grid-cols-6 gap-3 mt-4">
+          <select name="type" aria-label="Tipo de propiedad" defaultValue="" className="col-span-1 bg-lavender-grey-50 rounded-full px-4 py-3 text-lavender-grey-950 outline-none cursor-pointer">
+            <option value="">Tipo</option>
+            <option value="house">Casa</option>
+            <option value="apartment">Apartamento</option>
+            <option value="land">Terreno</option>
+            <option value="commercial">Comercial</option>
+          </select>
+          <select name="zone" aria-label="Zona" defaultValue="" className="col-span-1 bg-lavender-grey-50 rounded-full px-4 py-3 text-lavender-grey-950 outline-none cursor-pointer">
+            <option value="">Zona</option>
+            {zones.map((z) => (
+              <option key={z.name} value={z.search}>{z.name}</option>
+            ))}
+          </select>
+          <select name="price" aria-label="Valor máximo" defaultValue="" className="col-span-1 bg-lavender-grey-50 rounded-full px-4 py-3 text-lavender-grey-950 outline-none cursor-pointer">
+            <option value="">Valor</option>
+            {[8, 10, 12, 15].map((m) => (
+              <option key={m} value={m * 1_000_000}>Hasta USD {m} M</option>
+            ))}
+          </select>
+          <select name="beds" aria-label="Dormitorios" defaultValue="" className="col-span-1 bg-lavender-grey-50 rounded-full px-4 py-3 text-lavender-grey-950 outline-none cursor-pointer">
+            <option value="">Características</option>
+            {[3, 4, 5, 6].map((n) => (
+              <option key={n} value={n}>{n}+ dormitorios</option>
+            ))}
+          </select>
+          <label className="col-span-1 flex items-center gap-2 bg-lavender-grey-50 rounded-full px-4 py-3 text-lavender-grey-950 cursor-pointer">
+            <input type="checkbox" name="parking" value="1" />
+            Con cochera
+          </label>
+          <button type="submit" className="col-span-1 inline-flex items-center justify-center gap-2 bg-periwinkle-600 text-white font-medium rounded-full px-5 py-3 hover:bg-periwinkle-700 transition-colors">
+            <Search className="w-4 h-4" />
+            Buscar
+          </button>
+        </div>
+        </form>
+      </section>
+
+      {/* --- PROPERTY GRID (3 columns x 3 rows) --- */}
+      <section aria-label="Propiedades" className="px-6 max-w-[1440px] mx-auto py-4 md:py-6">
+        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
+          {properties.slice(0, 9).map((p) => {
+            const cardClass = 'group block';
+            const content = (
+              <>
+                <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-lavender-grey-100">
+                  <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-105">
+                    <PropertyImage
+                      src={p.image}
+                      alt={`${p.title}, ${p.location}`}
+                      variant="card"
+                      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                    />
+                  </div>
+                  <span className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white flex items-center justify-center group-hover:bg-white group-hover:text-black transition-all">
+                    <ArrowUpRight className="w-4 h-4" />
+                  </span>
+                </div>
+                <div className="pt-4">
+                  <p className="text-[11px] text-lavender-grey-600 font-medium tracking-wide uppercase mb-1">{p.location}</p>
+                  <div className="flex items-start justify-between gap-4">
+                    <h3 className="text-lg font-semibold tracking-tight leading-snug">{p.title}</h3>
+                    <span className="shrink-0 text-sm font-semibold text-lavender-grey-950">{p.price}</span>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-3 pt-3 border-t border-lavender-grey-950/5 text-xs text-lavender-grey-600 font-medium">
+                    <div className="flex items-center space-x-1.5"><Bed className="w-3.5 h-3.5" /><span>{p.beds} Dorm.</span></div>
+                    <div className="flex items-center space-x-1.5"><Bath className="w-3.5 h-3.5" /><span>{p.baths} Baños</span></div>
+                    <div className="flex items-center space-x-1.5"><Maximize className="w-3.5 h-3.5" /><span>{p.area}</span></div>
+                  </div>
+                </div>
+              </>
+            );
+            return (
+              <li key={p.id}>
+                {p.href ? (
+                  <a href={p.href} aria-label={`Ver ${p.title}`} className={cardClass}>{content}</a>
+                ) : (
+                  <div className={cardClass}>{content}</div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      {/* --- PROPIEDADES DESTACADAS --- */}
+      <RecommendedProperties
+        properties={featuredProperties}
+        eyebrow="Selección del equipo"
+        title="Propiedades destacadas"
+        maxWidth="max-w-[1440px]"
+        className="pt-16 md:pt-24 pb-16 md:pb-24"
+      />
+
+      {/* --- SCROLLING STRIP --- */}
+      <section
+        aria-label="Zonas"
+        className="group overflow-hidden border-b border-lavender-grey-950/5 bg-white py-5"
+      >
+        <div className="marquee-track flex w-max items-center group-hover:[animation-play-state:paused]">
+          {[0, 1].map((copy) => (
+            <ul key={copy} aria-hidden={copy === 1} className="flex shrink-0 items-center">
+              {zones.map((z) => (
+                <li key={z.name} className="flex items-center">
+                  <Link
+                    href={`/properties?q=${encodeURIComponent(z.search)}`}
+                    className="px-8 text-xs uppercase tracking-widest font-semibold text-lavender-grey-600 hover:text-lavender-grey-950 transition-colors whitespace-nowrap"
+                  >
+                    {z.name}
+                  </Link>
+                  <span className="text-lavender-grey-600/40">•</span>
+                </li>
+              ))}
+            </ul>
+          ))}
         </div>
       </section>
 
       {/* --- FOCUS AREAS --- */}
-      <section id="areas" className="pt-24 md:pt-32 pb-44 px-6 max-w-7xl mx-auto">
+      <section id="areas" className="pt-24 md:pt-32 pb-44 px-6 max-w-[1440px] mx-auto">
         <div className="max-w-xl mb-16">
-          <h2 className="text-xs uppercase tracking-widest text-[#515154] font-semibold mb-3">Zonas en las que trabajamos</h2>
+          <h2 className="text-xs uppercase tracking-widest text-lavender-grey-600 font-semibold mb-3">Zonas en las que trabajamos</h2>
           <p className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight">
             Seis zonas exclusivas de la costa, conocidas a fondo.
           </p>
@@ -347,7 +450,7 @@ export default function CoastalWebHome({
             <a
               key={zone.name}
               href={`/properties?q=${encodeURIComponent(zone.search)}`}
-              className="group relative aspect-square rounded-2xl overflow-hidden bg-[#E5E5EA] text-left p-8 flex flex-col justify-end transition-transform duration-500 hover:-translate-y-1"
+              className="group relative aspect-square rounded-2xl overflow-hidden bg-lavender-grey-100 text-left p-8 flex flex-col justify-end transition-transform duration-500 hover:-translate-y-1"
             >
               <div
                 className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
@@ -377,14 +480,14 @@ export default function CoastalWebHome({
         <div className="mt-10 grid grid-cols-1 md:grid-cols-3 items-center gap-4 text-sm">
           <Link
             href="/properties"
-            className="justify-self-center md:justify-self-start inline-flex items-center space-x-2 font-medium text-[#1D1D1F] hover:text-[#515154] transition-colors"
+            className="justify-self-center md:justify-self-start inline-flex items-center space-x-2 font-medium text-lavender-grey-950 hover:text-lavender-grey-600 transition-colors"
           >
             <span>Ver todas las propiedades</span>
             <ArrowUpRight className="w-4 h-4" />
           </Link>
           <Link
             href="/properties?advanced"
-            className="justify-self-center inline-flex items-center space-x-2 bg-[#1D1D1F] text-white text-xs font-medium px-6 py-3 rounded-full hover:bg-[#333336] transition-all"
+            className="justify-self-center inline-flex items-center space-x-2 bg-periwinkle-600 text-white text-xs font-medium px-6 py-3 rounded-full hover:bg-periwinkle-700 transition-all"
           >
             <Search className="w-4 h-4" />
             <span>Búsqueda avanzada</span>
@@ -393,7 +496,7 @@ export default function CoastalWebHome({
             type="button"
             onClick={() => setShowMoreZones((o) => !o)}
             aria-expanded={showMoreZones}
-            className="justify-self-center md:justify-self-end inline-flex items-center space-x-2 font-medium text-[#1D1D1F] hover:text-[#515154] transition-colors"
+            className="justify-self-center md:justify-self-end inline-flex items-center space-x-2 font-medium text-lavender-grey-950 hover:text-lavender-grey-600 transition-colors"
           >
             <span>{showMoreZones ? "Ver menos zonas" : "Ver más zonas"}</span>
             <ArrowUpRight className={`w-4 h-4 transition-transform ${showMoreZones ? "rotate-90" : ""}`} />
@@ -406,7 +509,7 @@ export default function CoastalWebHome({
               <li key={zone.name}>
                 <Link
                   href={`/properties?q=${encodeURIComponent(zone.search)}`}
-                  className="inline-flex items-center space-x-1 text-[#515154] hover:text-[#1D1D1F] transition-colors"
+                  className="inline-flex items-center space-x-1 text-lavender-grey-600 hover:text-lavender-grey-950 transition-colors"
                 >
                   <span>{zone.name}</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
@@ -418,32 +521,32 @@ export default function CoastalWebHome({
       </section>
 
       {/* --- WHO WE ARE --- */}
-      <section id="vision" className="pb-44 px-6 max-w-7xl mx-auto">
+      <section id="vision" className="pb-44 px-6 max-w-[1440px] mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20 items-center">
           <div className="space-y-6">
-            <h2 className="text-xs uppercase tracking-widest text-[#515154] font-semibold">Quiénes somos</h2>
+            <h2 className="text-xs uppercase tracking-widest text-lavender-grey-600 font-semibold">Quiénes somos</h2>
             <p className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight">
               Una inmobiliaria boutique dedicada a Punta del Este.
             </p>
-            <p className="text-[#515154] font-light leading-relaxed">
+            <p className="text-lavender-grey-600 font-light leading-relaxed">
               Coastal representa una colección pequeña y cuidadosamente elegida de residencias de
               autor, de Punta del Este a José Ignacio. Trabajamos con un número limitado de
               clientes a la vez, para dedicar toda nuestra atención a cada compra y a cada venta.
             </p>
-            <p className="text-[#515154] font-light leading-relaxed">
+            <p className="text-lavender-grey-600 font-light leading-relaxed">
               Nuestro equipo combina un profundo conocimiento local con pasión por el diseño, y
               acompaña a cada comprador en todos los pasos con discreción, precisión y cuidado.
             </p>
             <a
               href="#contact"
-              className="inline-flex items-center space-x-2 text-sm font-medium text-[#1D1D1F] hover:text-[#515154] transition-colors"
+              className="inline-flex items-center space-x-2 text-sm font-medium text-lavender-grey-950 hover:text-lavender-grey-600 transition-colors"
             >
               <span>Contáctenos</span>
               <ArrowUpRight className="w-4 h-4" />
             </a>
           </div>
           <div
-            className="aspect-square rounded-2xl bg-cover bg-center bg-[#E5E5EA]"
+            className="aspect-square rounded-2xl bg-cover bg-center bg-lavender-grey-100"
             style={{
               backgroundImage:
                 'url(https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?q=80&w=1200&auto=format&fit=crop)',
@@ -453,9 +556,9 @@ export default function CoastalWebHome({
       </section>
 
       {/* --- SERVICES --- */}
-      <section id="services" className="pb-44 px-6 max-w-7xl mx-auto">
+      <section id="services" className="pb-44 px-6 max-w-[1440px] mx-auto">
         <div className="max-w-xl mb-16">
-          <h2 className="text-xs uppercase tracking-widest text-[#515154] font-semibold mb-3">Nuestros servicios</h2>
+          <h2 className="text-xs uppercase tracking-widest text-lavender-grey-600 font-semibold mb-3">Nuestros servicios</h2>
           <p className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight">
             Todo lo que necesita, resuelto con cuidado.
           </p>
@@ -464,22 +567,22 @@ export default function CoastalWebHome({
           {services.map(({ icon: Icon, title, description }) => (
             <div
               key={title}
-              className="aspect-[4/3] flex flex-col rounded-2xl bg-white border border-[#000000]/5 p-8 shadow-sm transition-transform duration-500 hover:-translate-y-1"
+              className="aspect-[4/3] flex flex-col rounded-2xl bg-white border border-lavender-grey-950/5 p-8 shadow-sm transition-transform duration-500 hover:-translate-y-1"
             >
-              <span className="w-11 h-11 rounded-full bg-[#F5F5F7] flex items-center justify-center mb-auto">
-                <Icon className="w-5 h-5 text-[#1D1D1F]" />
+              <span className="w-11 h-11 rounded-full bg-lavender-grey-50 flex items-center justify-center mb-auto">
+                <Icon className="w-5 h-5 text-lavender-grey-950" />
               </span>
               <h3 className="text-lg font-semibold tracking-tight mb-2">{title}</h3>
-              <p className="text-sm text-[#515154] font-light leading-relaxed">{description}</p>
+              <p className="text-sm text-lavender-grey-600 font-light leading-relaxed">{description}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* --- TEAM --- */}
-      <section id="team" className="pb-44 px-6 max-w-7xl mx-auto">
+      <section id="team" className="pb-44 px-6 max-w-[1440px] mx-auto">
         <div className="max-w-xl mb-16">
-          <h2 className="text-xs uppercase tracking-widest text-[#515154] font-semibold mb-3">Nuestro equipo</h2>
+          <h2 className="text-xs uppercase tracking-widest text-lavender-grey-600 font-semibold mb-3">Nuestro equipo</h2>
           <p className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight">
             Las personas detrás de cada residencia.
           </p>
@@ -488,15 +591,15 @@ export default function CoastalWebHome({
           {team.map((member) => (
             <div key={member.name}>
               <div
-                className="aspect-square rounded-2xl bg-cover bg-center bg-[#E5E5EA] mb-4"
+                className="aspect-square rounded-2xl bg-cover bg-center bg-lavender-grey-100 mb-4"
                 style={{ backgroundImage: `url(${member.image})` }}
                 role="img"
                 aria-label={member.name}
               />
               <h3 className="text-base font-semibold tracking-tight">{member.name}</h3>
-              <p className="text-xs text-[#515154] font-light mt-1">{member.role}</p>
+              <p className="text-xs text-lavender-grey-600 font-light mt-1">{member.role}</p>
               <div className="mt-3 flex flex-col gap-1 text-xs">
-                <a href={`mailto:${member.email}`} className="inline-flex items-center gap-1.5 text-[#1D1D1F] hover:text-[#515154] transition-colors break-all">
+                <a href={`mailto:${member.email}`} className="inline-flex items-center gap-1.5 text-lavender-grey-950 hover:text-lavender-grey-600 transition-colors break-all">
                   <Mail className="w-3.5 h-3.5 shrink-0" />
                   <span>{member.email}</span>
                 </a>
@@ -504,7 +607,7 @@ export default function CoastalWebHome({
                   href={whatsappUrl(member.phone, "Hola, quisiera hacer una consulta.") ?? `tel:${member.phone}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-[#1D1D1F] hover:text-[#515154] transition-colors"
+                  className="inline-flex items-center gap-1.5 text-lavender-grey-950 hover:text-lavender-grey-600 transition-colors"
                 >
                   <MessageCircle className="w-3.5 h-3.5 shrink-0" />
                   <span>WhatsApp {member.phone}</span>
@@ -516,44 +619,44 @@ export default function CoastalWebHome({
       </section>
 
       {/* --- CALL TO ACTION & CONTACT FORM --- */}
-      <section id="contact" className="py-44 px-6 bg-[#F2F2F7] border-t border-b border-[#000000]/5">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+      <section id="contact" className="py-44 px-6 bg-lavender-grey-50 border-t border-b border-lavender-grey-950/5">
+        <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
 
           {/* Left Column: Company Data & Value Prop */}
           <div>
-            <h2 className="text-xs uppercase tracking-widest text-[#515154] font-semibold mb-3">Adquisición privada</h2>
+            <h2 className="text-xs uppercase tracking-widest text-lavender-grey-600 font-semibold mb-3">Adquisición privada</h2>
             <p className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight mb-6">
               Comience su camino hacia una vida excepcional junto al mar.
             </p>
-            <p className="text-[#515154] font-light leading-relaxed mb-12">
+            <p className="text-lavender-grey-600 font-light leading-relaxed mb-12">
               Nuestros asesores trabajan con absoluta discreción y representan referentes de la arquitectura en la costa de Punta del Este. Contáctenos para coordinar una visita privada o para publicar una propiedad distinguida.
             </p>
 
-            <div className="space-y-6 pt-6 border-t border-[#000000]/10">
+            <div className="space-y-6 pt-6 border-t border-lavender-grey-950/10">
               <div className="flex items-center space-x-4">
-                <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-sm text-[#1D1D1F]">
+                <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-sm text-lavender-grey-950">
                   <MapPin className="w-4 h-4" />
                 </div>
                 <div>
-                  <p className="text-xs text-[#515154] uppercase tracking-wider font-semibold">Oficina</p>
+                  <p className="text-xs text-lavender-grey-600 uppercase tracking-wider font-semibold">Oficina</p>
                   <p className="text-sm font-medium">Av. Gorlero 1010, Punta del Este, Maldonado</p>
                 </div>
               </div>
               <div className="flex items-center space-x-4">
-                <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-sm text-[#1D1D1F]">
+                <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-sm text-lavender-grey-950">
                   <Mail className="w-4 h-4" />
                 </div>
                 <div>
-                  <p className="text-xs text-[#515154] uppercase tracking-wider font-semibold">Consultas</p>
+                  <p className="text-xs text-lavender-grey-600 uppercase tracking-wider font-semibold">Consultas</p>
                   <p className="text-sm font-medium">concierge@coastalweb.estate</p>
                 </div>
               </div>
               <div className="flex items-center space-x-4">
-                <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-sm text-[#1D1D1F]">
+                <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-sm text-lavender-grey-950">
                   <Phone className="w-4 h-4" />
                 </div>
                 <div>
-                  <p className="text-xs text-[#515154] uppercase tracking-wider font-semibold">Teléfono</p>
+                  <p className="text-xs text-lavender-grey-600 uppercase tracking-wider font-semibold">Teléfono</p>
                   <p className="text-sm font-medium">+598 42 000 000</p>
                 </div>
               </div>
@@ -561,36 +664,36 @@ export default function CoastalWebHome({
           </div>
 
           {/* Right Column: Minimalist Contact Form */}
-          <div className="bg-white p-8 md:p-10 rounded-2xl shadow-sm border border-[#000000]/5">
+          <div className="bg-white p-8 md:p-10 rounded-2xl shadow-sm border border-lavender-grey-950/5">
             <form onSubmit={submitLead} className="space-y-6">
               <div>
-                <label className="block text-xs uppercase tracking-wider font-semibold text-[#515154] mb-2">Nombre completo</label>
+                <label className="block text-xs uppercase tracking-wider font-semibold text-lavender-grey-600 mb-2">Nombre completo</label>
                 <input
                   type="text"
                   required
                   value={lead.name}
                   onChange={(e) => setLead({ ...lead, name: e.target.value })}
                   placeholder="Juan Pérez"
-                  className="w-full bg-[#FBFBFD] border border-[#000000]/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#1D1D1F] transition-colors"
+                  className="w-full bg-lavender-grey-50 border border-lavender-grey-950/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-lavender-grey-950 transition-colors"
                 />
               </div>
               <div>
-                <label className="block text-xs uppercase tracking-wider font-semibold text-[#515154] mb-2">Correo electrónico</label>
+                <label className="block text-xs uppercase tracking-wider font-semibold text-lavender-grey-600 mb-2">Correo electrónico</label>
                 <input
                   type="email"
                   required
                   value={lead.email}
                   onChange={(e) => setLead({ ...lead, email: e.target.value })}
                   placeholder="juan@ejemplo.com"
-                  className="w-full bg-[#FBFBFD] border border-[#000000]/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#1D1D1F] transition-colors"
+                  className="w-full bg-lavender-grey-50 border border-lavender-grey-950/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-lavender-grey-950 transition-colors"
                 />
               </div>
               <div>
-                <label className="block text-xs uppercase tracking-wider font-semibold text-[#515154] mb-2">Propiedad de interés</label>
+                <label className="block text-xs uppercase tracking-wider font-semibold text-lavender-grey-600 mb-2">Propiedad de interés</label>
                 <select
                   value={lead.property}
                   onChange={(e) => setLead({ ...lead, property: e.target.value })}
-                  className="w-full bg-[#FBFBFD] border border-[#000000]/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#1D1D1F] transition-colors text-[#1D1D1F]"
+                  className="w-full bg-lavender-grey-50 border border-lavender-grey-950/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-lavender-grey-950 transition-colors text-lavender-grey-950"
                 >
                   <option value="">Representación general</option>
                   {properties.map((p) => (
@@ -601,19 +704,19 @@ export default function CoastalWebHome({
                 </select>
               </div>
               <div>
-                <label className="block text-xs uppercase tracking-wider font-semibold text-[#515154] mb-2">Mensaje</label>
+                <label className="block text-xs uppercase tracking-wider font-semibold text-lavender-grey-600 mb-2">Mensaje</label>
                 <textarea
                   rows={4}
                   value={lead.message}
                   onChange={(e) => setLead({ ...lead, message: e.target.value })}
                   placeholder="Cuéntenos sus plazos o requisitos específicos..."
-                  className="w-full bg-[#FBFBFD] border border-[#000000]/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#1D1D1F] transition-colors resize-none"
+                  className="w-full bg-lavender-grey-50 border border-lavender-grey-950/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-lavender-grey-950 transition-colors resize-none"
                 />
               </div>
               <button
                 type="submit"
                 disabled={leadState === 'sending'}
-                className="w-full bg-[#1D1D1F] text-white py-3.5 rounded-xl text-sm font-medium hover:bg-[#333336] transition-all flex items-center justify-center space-x-2 shadow-sm disabled:opacity-50"
+                className="w-full bg-periwinkle-600 text-white py-3.5 rounded-xl text-sm font-medium hover:bg-periwinkle-700 transition-all flex items-center justify-center space-x-2 shadow-sm disabled:opacity-50"
               >
                 <span>{leadState === 'sending' ? 'Enviando…' : 'Enviar consulta'}</span>
                 <Send className="w-4 h-4" />
@@ -635,6 +738,35 @@ export default function CoastalWebHome({
       </section>
 
       <SiteFooter />
+
+      {/* Spacer so the floating bottom nav never covers the footer */}
+      <div className="h-24 md:hidden bg-lavender-grey-950" aria-hidden="true" />
+
+      {/* --- MOBILE FLOATING BOTTOM NAV --- */}
+      <nav
+        aria-label="Navegación principal"
+        className="md:hidden fixed left-4 right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 rounded-full bg-white/20 backdrop-blur-xl backdrop-saturate-150 shadow-[0_8px_32px_rgba(16,15,21,0.25),inset_0_1px_0_rgba(255,255,255,0.45)] border border-white/40"
+      >
+        <ul className="grid grid-cols-5 h-16 px-2">
+          {[
+            { href: '/', label: 'Inicio', Icon: Home },
+            { href: '/properties', label: 'Propiedades', Icon: Key },
+            { href: '/properties?advanced', label: 'Buscar', Icon: Search },
+            { href: '#areas', label: 'Zonas', Icon: Compass },
+            { href: '#contact', label: 'Contacto', Icon: MessageCircle },
+          ].map(({ href, label, Icon }) => (
+            <li key={label} className="flex items-center justify-center">
+              <a
+                href={href}
+                aria-label={label}
+                className="w-12 h-12 rounded-full flex items-center justify-center text-lavender-grey-950/70 hover:text-lavender-grey-950 active:bg-white/40 active:text-lavender-grey-950 transition-colors"
+              >
+                <Icon className="w-5 h-5" aria-hidden="true" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
     </div>
   );

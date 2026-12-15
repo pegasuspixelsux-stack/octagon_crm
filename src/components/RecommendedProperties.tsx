@@ -6,7 +6,19 @@ import PropertyImage from './PropertyImage';
 import type { HomeProperty } from '../lib/homeData';
 
 /** Swipeable slider of recommended listings, shown above the footer on the properties page. */
-export default function RecommendedProperties({ properties }: { properties: HomeProperty[] }) {
+export default function RecommendedProperties({
+  properties,
+  title = 'Propiedades similares',
+  eyebrow = 'También le puede interesar',
+  className = 'pb-28 md:pb-40',
+  maxWidth = 'max-w-7xl',
+}: {
+  properties: HomeProperty[];
+  title?: string;
+  eyebrow?: string;
+  className?: string;
+  maxWidth?: string;
+}) {
   const track = useRef<HTMLUListElement>(null);
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(false);
@@ -35,11 +47,11 @@ export default function RecommendedProperties({ properties }: { properties: Home
   if (!properties.length) return null;
 
   return (
-    <section aria-label="Propiedades similares" className="max-w-7xl mx-auto px-6 pb-28 md:pb-40">
+    <section aria-label={title} className={`${maxWidth} mx-auto px-6 ${className}`}>
       <div className="flex items-end justify-between gap-4 mb-10">
         <div>
-          <h2 className="text-xs uppercase tracking-widest text-[#515154] font-semibold mb-3">También le puede interesar</h2>
-          <p className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight">Propiedades similares</p>
+          <h2 className="text-xs uppercase tracking-widest text-lavender-grey-600 font-semibold mb-3">{eyebrow}</h2>
+          <p className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight">{title}</p>
         </div>
         <div className="hidden sm:flex items-center gap-3">
           <button
@@ -47,7 +59,7 @@ export default function RecommendedProperties({ properties }: { properties: Home
             onClick={() => scroll(-1)}
             disabled={!canPrev}
             aria-label="Propiedades anteriores"
-            className="w-11 h-11 rounded-full bg-white border border-[#000000]/5 flex items-center justify-center hover:bg-[#F5F5F7] disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+            className="w-11 h-11 rounded-full bg-white border border-lavender-grey-950/5 flex items-center justify-center hover:bg-lavender-grey-50 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
@@ -56,7 +68,7 @@ export default function RecommendedProperties({ properties }: { properties: Home
             onClick={() => scroll(1)}
             disabled={!canNext}
             aria-label="Propiedades siguientes"
-            className="w-11 h-11 rounded-full bg-white border border-[#000000]/5 flex items-center justify-center hover:bg-[#F5F5F7] disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+            className="w-11 h-11 rounded-full bg-white border border-lavender-grey-950/5 flex items-center justify-center hover:bg-lavender-grey-50 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
           >
             <ChevronRight className="w-5 h-5" />
           </button>
@@ -70,7 +82,7 @@ export default function RecommendedProperties({ properties }: { properties: Home
       >
         {properties.map((p) => {
           const cardClass =
-            'group relative aspect-square rounded-2xl overflow-hidden bg-[#E5E5EA] flex flex-col justify-end p-4 transition-transform duration-500 hover:-translate-y-1';
+            'group relative aspect-square rounded-2xl overflow-hidden bg-lavender-grey-100 flex flex-col justify-end p-4 transition-transform duration-500 hover:-translate-y-1';
           const content = (
             <>
               <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-105">

@@ -13,12 +13,14 @@ export const metadata: Metadata = {
 // Rebuilt at most once a minute, like the homepage.
 export const revalidate = 60;
 
-type Props = { searchParams: Promise<{ q?: string | string[]; advanced?: string | string[] }> };
+type Param = string | string[] | undefined;
+type Props = { searchParams: Promise<{ q?: Param; advanced?: Param; type?: Param; zone?: Param; price?: Param; beds?: Param; baths?: Param; parking?: Param }> };
+const one = (v: Param) => (typeof v === 'string' ? v : '');
 
 const parsePrice = (price: string) => Number(price.replace(/[^0-9]/g, ''));
 
 export default async function PropertiesPage({ searchParams }: Props) {
-  const { q, advanced } = await searchParams;
+  const { q, advanced, type, zone, price, beds, baths, parking } = await searchParams;
   const { properties } = await loadHomeData();
   const all = properties.length ? properties : fallbackProperties;
   // Spotlight the priciest listings; the inventory grid above already shows everything.
@@ -36,7 +38,15 @@ export default async function PropertiesPage({ searchParams }: Props) {
         </div>
         <PropertiesList
           properties={all}
-          initialQuery={typeof q === 'string' ? q : ''}
+          initialQuery={one(q)}
+          initial={{
+            type: one(type),
+            zone: one(zone),
+            maxPrice: Number(one(price)) || 0,
+            minBeds: Number(one(beds)) || 0,
+            minBaths: Number(one(baths)) || 0,
+            parking: one(parking) === '1',
+          }}
           initialFiltersOpen={advanced !== undefined}
         />
       </main>

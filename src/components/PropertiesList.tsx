@@ -13,18 +13,25 @@ const priceOptions = [8_000_000, 10_000_000, 12_000_000, 15_000_000];
 export default function PropertiesList({
   properties,
   initialQuery = '',
+  initial,
   initialFiltersOpen = false,
 }: {
   properties: HomeProperty[];
   initialQuery?: string;
+  initial?: { type: string; zone: string; maxPrice: number; minBeds: number; minBaths: number; parking: boolean };
   /** Opens the filter row on mobile (it is always visible on md+). */
   initialFiltersOpen?: boolean;
 }) {
   const [query, setQuery] = useState(initialQuery);
-  const [filtersOpen, setFiltersOpen] = useState(initialFiltersOpen);
+  const hasInitial = !!initial && (initial.type !== '' || initial.zone !== '' || initial.maxPrice > 0 || initial.minBeds > 0 || initial.minBaths > 0 || initial.parking);
+  const [filtersOpen, setFiltersOpen] = useState(initialFiltersOpen || hasInitial);
+  const [typeFilter, setTypeFilter] = useState(initial?.type ?? '');
+  const [zoneFilter, setZoneFilter] = useState(initial?.zone ?? '');
+  const [minBaths, setMinBaths] = useState(initial?.minBaths ?? 0);
+  const [needsParking, setNeedsParking] = useState(initial?.parking ?? false);
   const [locationFilter, setLocationFilter] = useState('all');
-  const [minBeds, setMinBeds] = useState(0);
-  const [maxPrice, setMaxPrice] = useState(0); // 0 = any
+  const [minBeds, setMinBeds] = useState(initial?.minBeds ?? 0);
+  const [maxPrice, setMaxPrice] = useState(initial?.maxPrice ?? 0); // 0 = any
   const [pageSize, setPageSize] = useState(12);
   const [page, setPage] = useState(1);
   const gridTop = useRef<HTMLDivElement>(null);
@@ -37,7 +44,11 @@ export default function PropertiesList({
     const matchesLocation = locationFilter === 'all' || p.location === locationFilter;
     const matchesBeds = p.beds >= minBeds;
     const matchesPrice = maxPrice === 0 || parsePrice(p.price) <= maxPrice;
-    return matchesQuery && matchesLocation && matchesBeds && matchesPrice;
+    const matchesType = !typeFilter || p.type === typeFilter;
+    const matchesZone = !zoneFilter || p.location.toLowerCase().includes(zoneFilter.toLowerCase());
+    const matchesBaths = p.baths >= minBaths;
+    const matchesParking = !needsParking || (p.parking ?? 0) > 0;
+    return matchesQuery && matchesLocation && matchesBeds && matchesPrice && matchesType && matchesZone && matchesBaths && matchesParking;
   });
   const totalPages = Math.max(1, Math.ceil(filteredProperties.length / pageSize));
   const currentPage = Math.min(page, totalPages);
@@ -48,12 +59,16 @@ export default function PropertiesList({
     gridTop.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
   const hasActiveFilters =
-    normalizedQuery !== '' || locationFilter !== 'all' || minBeds !== 0 || maxPrice !== 0;
+    normalizedQuery !== '' || locationFilter !== 'all' || minBeds !== 0 || maxPrice !== 0 || typeFilter !== '' || zoneFilter !== '' || minBaths !== 0 || needsParking;
   const resetFilters = () => {
     setQuery('');
     setLocationFilter('all');
     setMinBeds(0);
     setMaxPrice(0);
+    setTypeFilter('');
+    setZoneFilter('');
+    setMinBaths(0);
+    setNeedsParking(false);
     setPage(1);
   };
 
@@ -128,6 +143,43 @@ export default function PropertiesList({
               <option key={n} value={n}>Hasta USD {n / 1_000_000} M</option>
             ))}
           </select>
+          <select
+            value={typeFilter}
+            onChange={(e) => { setTypeFilter(e.target.value); setPage(1); }}
+            aria-label="Tipo de propiedad"
+            className="bg-[#F5F5F7] rounded-full px-4 py-2.5 text-[#1D1D1F] outline-none cursor-pointer"
+          >
+            <option value="">Todos los tipos</option>
+            <option value="house">Casa</option>
+            <option value="apartment">Apartamento</option>
+            <option value="land">Terreno</option>
+            <option value="commercial">Comercial</option>
+          </select>
+          {zoneFilter && (
+            <button
+              type="button"
+              onClick={() => { setZoneFilter(''); setPage(1); }}
+              className="bg-[#1D1D1F] text-white rounded-full px-4 py-2.5"
+              aria-label={`Quitar zona ${zoneFilter}`}
+            >
+              Zona: {zoneFilter} ×
+            </button>
+          )}
+          <select
+            value={minBaths}
+            onChange={(e) => { setMinBaths(Number(e.target.value)); setPage(1); }}
+            aria-label="Baños mínimos"
+            className="bg-[#F5F5F7] rounded-full px-4 py-2.5 text-[#1D1D1F] outline-none cursor-pointer"
+          >
+            <option value={0}>Cualquier cantidad de baños</option>
+            {[2, 3, 4, 5].map((n) => (
+              <option key={n} value={n}>{n}+ baños</option>
+            ))}
+          </select>
+          <label className="flex items-center gap-2 bg-[#F5F5F7] rounded-full px-4 py-2.5 text-[#1D1D1F] cursor-pointer">
+            <input type="checkbox" checked={needsParking} onChange={(e) => { setNeedsParking(e.target.checked); setPage(1); }} />
+            Con cochera
+          </label>
           <span className="text-[#515154] ml-auto">
             {filteredProperties.length} de {properties.length} residencias
           </span>

@@ -26,6 +26,10 @@ export type HomeProperty = {
   image: string;
   /** Detail page; only set for properties stored in Firestore. */
   href?: string;
+  /** Marked as featured in the dashboard. */
+  featured?: boolean;
+  type?: string;
+  parking?: number;
 };
 
 const place = (p: Property) => [p.location.city, p.location.state].filter(Boolean).join(', ');
@@ -59,6 +63,9 @@ function toHomeProperty(p: Property): HomeProperty {
     baths: p.specs.bathrooms,
     area: `${p.specs.areaM2.toLocaleString('es-UY')} m²`,
     image: p.photos[0]?.url ?? '',
+    featured: !!p.featured,
+    type: p.type,
+    parking: p.specs.parkingSpaces ?? 0,
   };
 }
 

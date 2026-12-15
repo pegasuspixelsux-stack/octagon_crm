@@ -10,6 +10,63 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* Brand palette */
+  --color-neon-ice-50: #e5fffd;
+  --color-neon-ice-100: #ccfffb;
+  --color-neon-ice-200: #99fff7;
+  --color-neon-ice-300: #66fff2;
+  --color-neon-ice-400: #33ffee;
+  --color-neon-ice-500: #00ffea;
+  --color-neon-ice-600: #00ccbb;
+  --color-neon-ice-700: #00998c;
+  --color-neon-ice-800: #00665e;
+  --color-neon-ice-900: #00332f;
+  --color-neon-ice-950: #002421;
+  --color-pacific-blue-50: #eff5f6;
+  --color-pacific-blue-100: #dfebec;
+  --color-pacific-blue-200: #bfd6d9;
+  --color-pacific-blue-300: #9fc2c6;
+  --color-pacific-blue-400: #7eadb4;
+  --color-pacific-blue-500: #5e99a1;
+  --color-pacific-blue-600: #4b7a81;
+  --color-pacific-blue-700: #395c60;
+  --color-pacific-blue-800: #263d40;
+  --color-pacific-blue-900: #131f20;
+  --color-pacific-blue-950: #0d1516;
+  --color-lavender-grey-50: #f1f0f4;
+  --color-lavender-grey-100: #e3e2e9;
+  --color-lavender-grey-200: #c7c4d4;
+  --color-lavender-grey-300: #aaa7be;
+  --color-lavender-grey-400: #8e8aa8;
+  --color-lavender-grey-500: #726c93;
+  --color-lavender-grey-600: #5b5775;
+  --color-lavender-grey-700: #444158;
+  --color-lavender-grey-800: #2e2b3b;
+  --color-lavender-grey-900: #17161d;
+  --color-lavender-grey-950: #100f15;
+  --color-pink-orchid-50: #f7edf4;
+  --color-pink-orchid-100: #efdcea;
+  --color-pink-orchid-200: #e0b8d5;
+  --color-pink-orchid-300: #d095bf;
+  --color-pink-orchid-400: #c171aa;
+  --color-pink-orchid-500: #b14e95;
+  --color-pink-orchid-600: #8e3e77;
+  --color-pink-orchid-700: #6a2f59;
+  --color-pink-orchid-800: #471f3c;
+  --color-pink-orchid-900: #23101e;
+  --color-pink-orchid-950: #190b15;
+  --color-periwinkle-50: #efebf9;
+  --color-periwinkle-100: #e0d8f3;
+  --color-periwinkle-200: #c1b0e8;
+  --color-periwinkle-300: #a289dc;
+  --color-periwinkle-400: #8362d0;
+  --color-periwinkle-500: #643bc4;
+  --color-periwinkle-600: #502f9d;
+  --color-periwinkle-700: #3c2376;
+  --color-periwinkle-800: #28174f;
+  --color-periwinkle-900: #140c27;
+  --color-periwinkle-950: #0e081b;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -17,6 +74,19 @@
     --background: #0a0a0a;
     --foreground: #ededed;
   }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  animation: marquee 40s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
 }
 
 body {

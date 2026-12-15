@@ -1,11 +1,13 @@
 import Link from 'next/link';
+import { Waves } from 'lucide-react';
 
 /** Slim site header for public pages beyond the homepage (matches the homepage nav). */
 export function PublicHeader() {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-[#FBFBFD]/80 backdrop-blur-md border-b border-[#000000]/5">
       <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-        <Link href="/" className="font-semibold text-lg tracking-tight">
+        <Link href="/" className="inline-flex items-center gap-2 font-semibold text-lg tracking-tight">
+          <Waves className="w-5 h-5 text-pacific-blue-600" aria-hidden="true" />
           Coastal.
         </Link>
         <nav className="hidden md:flex items-center space-x-8 text-sm text-[#515154]">
