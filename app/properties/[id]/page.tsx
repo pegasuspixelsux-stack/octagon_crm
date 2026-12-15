@@ -1,13 +1,12 @@
 import { cache } from 'react';
 import type { Metadata } from 'next';
-import { MapPin } from 'lucide-react';
+import { Bath, Bed, Car, Check, MapPin, Maximize } from 'lucide-react';
 import { notFound } from 'next/navigation';
 import { getProperty, getSimilarProperties } from '@/src/services/dbService';
 import type { Property } from '@/src/types/firestore';
 import { formatPriceWithCode, operationLabels, typeLabels } from '@/src/utils/format';
 import { IK, ikUrl } from '@/src/utils/imagekit';
-import PropertyGallery from '@/src/components/PropertyGallery';
-import PropertySpecs from '@/src/components/PropertySpecs';
+import PropertyCarousel from '@/src/components/PropertyCarousel';
 import PropertyContactCard from '@/src/components/PropertyContactCard';
 import { PublicHeader } from '@/src/components/PublicChrome';
 import SimilarProperties from '@/src/components/SimilarProperties';
@@ -69,36 +68,79 @@ export default async function PropertyPage({ params }: Props) {
   // A failure here must never break the page, so fall back to no suggestions.
   const similar = await getSimilarProperties(property).catch(() => []);
 
+  const p = property;
+  const place = [p.location.neighborhood, p.location.city].filter(Boolean).join(', ') || p.location.country;
+  const specs = [
+    p.specs.bedrooms > 0 && { icon: Bed, value: `${p.specs.bedrooms} Dorm.`, label: 'Dormitorios' },
+    p.specs.bathrooms > 0 && { icon: Bath, value: `${p.specs.bathrooms} Baños`, label: 'Baños' },
+    p.specs.areaM2 > 0 && { icon: Maximize, value: `${p.specs.areaM2.toLocaleString('es-UY')} m²`, label: 'Superficie' },
+    !!p.specs.parkingSpaces && {
+      icon: Car,
+      value: `${p.specs.parkingSpaces} ${p.specs.parkingSpaces === 1 ? 'Cochera' : 'Cocheras'}`,
+      label: 'Cochera',
+    },
+  ].filter(Boolean) as { icon: typeof Bed; value: string; label: string }[];
+
   return (
-    <div className="min-h-screen bg-[#FBFBFD] text-[#1D1D1F] selection:bg-[#000000] selection:text-[#FFFFFF] font-sans antialiased">
+    <div className="min-h-screen bg-lavender-grey-50 text-lavender-grey-950 selection:bg-lavender-grey-950 selection:text-white font-sans antialiased">
       <PublicHeader />
 
-      <PropertyGallery photos={property.photos} title={property.title}>
-        <p className="flex flex-wrap items-center gap-x-2 text-white/80 text-sm font-medium tracking-wide uppercase mb-3">
-          <MapPin className="w-4 h-4" />
-          <span>{[property.location.neighborhood, property.location.city].filter(Boolean).join(', ') || property.location.country}</span>
-          <span aria-hidden="true" className="text-white/40">·</span>
-          <span className="text-white">{formatPriceWithCode(property.price, property.currency)}</span>
-        </p>
-        <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight max-w-3xl">{property.title}</h1>
-      </PropertyGallery>
+      <main className="max-w-7xl mx-auto px-6 pt-24 md:pt-28 pb-16 md:pb-24">
+        {/* Mobile order: gallery, title, specs, price + WhatsApp, then description and features. */}
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,7fr)_minmax(0,3fr)] gap-x-12 gap-y-10 items-start">
+          <div className="space-y-8 min-w-0 lg:col-start-1">
+            <PropertyCarousel photos={p.photos} title={p.title} />
 
-      <main className="max-w-7xl mx-auto px-6 py-16 md:py-24">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-12 items-start">
-          <div className="lg:col-span-2 space-y-10 min-w-0">
-            <PropertySpecs property={property} showHeader={false} />
+            <header>
+              <p className="flex items-center gap-2 text-xs text-lavender-grey-600 font-medium tracking-widest uppercase mb-3">
+                <MapPin className="w-4 h-4" />
+                <span>{place}</span>
+                {p.location.state && <span className="text-lavender-grey-400">· {p.location.state}</span>}
+              </p>
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-tight">{p.title}</h1>
+            </header>
 
-            {property.description && (
-              <section aria-label="Sobre esta propiedad">
-                <h2 className="text-xs uppercase tracking-widest text-[#515154] font-semibold mb-4">Sobre esta propiedad</h2>
-                <p className="text-[#515154] font-light leading-relaxed whitespace-pre-line max-w-2xl">
-                  {property.description}
-                </p>
-              </section>
+            {specs.length > 0 && (
+              <dl className="flex flex-wrap gap-x-10 gap-y-5 py-6 border-y border-lavender-grey-950/10">
+                {specs.map(({ icon: Icon, value, label }) => (
+                  <div key={label} className="flex items-center gap-3">
+                    <Icon className="w-5 h-5 text-pacific-blue-600" aria-hidden="true" />
+                    <div>
+                      <dd className="font-semibold tracking-tight">{value}</dd>
+                      <dt className="sr-only">{label}</dt>
+                    </div>
+                  </div>
+                ))}
+              </dl>
             )}
           </div>
 
-          <PropertyContactCard property={property} />
+          <div className="lg:col-start-2 lg:row-start-1 lg:row-span-2 min-w-0">
+            <PropertyContactCard property={p} />
+          </div>
+
+          <div className="space-y-12 min-w-0 lg:col-start-1">
+            {p.description && (
+              <section aria-label="Sobre esta propiedad">
+                <h2 className="text-xs uppercase tracking-widest text-lavender-grey-600 font-semibold mb-4">Sobre esta propiedad</h2>
+                <p className="text-lavender-grey-700 font-light leading-loose whitespace-pre-line max-w-2xl">{p.description}</p>
+              </section>
+            )}
+
+            {!!p.amenities?.length && (
+              <section aria-label="Características y comodidades">
+                <h2 className="text-xs uppercase tracking-widest text-lavender-grey-600 font-semibold mb-5">Características y comodidades</h2>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-3">
+                  {p.amenities.map((a) => (
+                    <li key={a} className="flex items-start gap-3 text-sm text-lavender-grey-700">
+                      <Check className="w-4 h-4 mt-0.5 shrink-0 text-pacific-blue-600" aria-hidden="true" />
+                      <span>{a}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+          </div>
         </div>
       </main>
 

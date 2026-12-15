@@ -124,14 +124,10 @@ export default function RecommendedProperties({
           );
           return (
             <li key={p.id} className="snap-start shrink-0 w-[58%] sm:w-[calc(33.333%-16px)] lg:w-[calc(20%-19.2px)]">
-              {p.href ? (
-                // Plain anchor on purpose: a full page load works on every browser, including iPhones.
-                <a href={p.href} aria-label={`Ver ${p.title}`} className={cardClass}>
-                  {content}
-                </a>
-              ) : (
-                <div className={cardClass}>{content}</div>
-              )}
+              {/* Plain anchor on purpose: a full page load works on every browser, including iPhones. */}
+              <a href={p.href ?? '/properties'} aria-label={`Ver ${p.title}`} className={cardClass}>
+                {content}
+              </a>
             </li>
           );
         })}

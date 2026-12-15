@@ -36,6 +36,7 @@ interface FormState {
   bathrooms: string;
   areaM2: string;
   garages: string;
+  amenities: string;
   featured: boolean;
   photos: PropertyPhoto[];
 }
@@ -56,6 +57,7 @@ const emptyForm: FormState = {
   bathrooms: '',
   areaM2: '',
   garages: '',
+  amenities: '',
   featured: false,
   photos: [],
 };
@@ -80,6 +82,7 @@ function fromProperty(p: Property): FormState {
     bathrooms: String(p.specs.bathrooms),
     areaM2: String(p.specs.areaM2),
     garages: p.specs.parkingSpaces === undefined ? '' : String(p.specs.parkingSpaces),
+    amenities: (p.amenities ?? []).join('\n'),
     featured: p.featured ?? false,
     photos: p.photos,
   };
@@ -193,6 +196,9 @@ export default function PropertyForm({ initial, submitLabel, onSubmit }: Propert
         // Public pages cannot read agent profiles, so the contact details live on the listing.
         agentName: initial ? initial.agentName : agent.name || undefined,
         agentPhone: initial ? initial.agentPhone : agent.phone || undefined,
+        agentEmail: initial ? initial.agentEmail : agent.email || undefined,
+        agentAvatarUrl: initial ? initial.agentAvatarUrl : agent.avatarUrl || undefined,
+        amenities: form.amenities.split('\n').map((a) => a.trim()).filter(Boolean),
       });
       if (!initial) window.localStorage.removeItem(DRAFT_KEY);
     } catch (err) {
@@ -336,6 +342,17 @@ export default function PropertyForm({ initial, submitLabel, onSubmit }: Propert
                 <label htmlFor="p-garages" className={labelClass}>Garages</label>
                 <input id="p-garages" type="number" min={0} className={inputClass} value={form.garages} onChange={(e) => set('garages', e.target.value)} />
               </div>
+            </div>
+            <div className="mt-6">
+              <label htmlFor="p-amenities" className={labelClass}>Características y comodidades (una por línea)</label>
+              <textarea
+                id="p-amenities"
+                rows={5}
+                className={inputClass}
+                placeholder={'Parrillero propio\nVista al mar\nSeguridad 24hs'}
+                value={form.amenities}
+                onChange={(e) => set('amenities', e.target.value)}
+              />
             </div>
           </div>
         )}

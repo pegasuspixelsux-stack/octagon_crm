@@ -393,11 +393,8 @@ export default function CoastalWebHome({
             );
             return (
               <li key={p.id}>
-                {p.href ? (
-                  <a href={p.href} aria-label={`Ver ${p.title}`} className={cardClass}>{content}</a>
-                ) : (
-                  <div className={cardClass}>{content}</div>
-                )}
+                {/* Sample listings have no detail page, so they open the full list. */}
+                <a href={p.href ?? '/properties'} aria-label={`Ver ${p.title}`} className={cardClass}>{content}</a>
               </li>
             );
           })}

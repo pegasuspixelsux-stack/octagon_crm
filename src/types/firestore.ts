@@ -81,6 +81,10 @@ export interface Property {
   /** Agent contact details copied onto the listing, because agent profiles are not publicly readable. */
   agentName?: string;
   agentPhone?: string;
+  agentEmail?: string;
+  agentAvatarUrl?: string;
+  /** Amenities shown on the property page ("Características y comodidades"). */
+  amenities?: string[];
   createdAt: number;
   updatedAt: number;
 }

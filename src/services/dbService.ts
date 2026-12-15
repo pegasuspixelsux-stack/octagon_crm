@@ -82,6 +82,9 @@ function toProperty(id: string, d: DocumentData): Property {
     agentId: d.agentId ?? '',
     agentName: d.agentName ?? undefined,
     agentPhone: d.agentPhone ?? undefined,
+    agentEmail: d.agentEmail ?? undefined,
+    agentAvatarUrl: d.agentAvatarUrl ?? undefined,
+    amenities: Array.isArray(d.amenities) ? d.amenities.filter((a: unknown) => typeof a === 'string') : undefined,
     createdAt: toMillis(d.createdAt),
     updatedAt: toMillis(d.updatedAt),
   };
