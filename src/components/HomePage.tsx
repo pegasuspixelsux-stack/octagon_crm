@@ -204,6 +204,7 @@ export default function CoastalWebHome({
         <div className="max-w-[1440px] mx-auto px-6 h-16 flex items-center justify-between">
           <span className="inline-flex items-center gap-2 font-semibold text-lg tracking-tight"><Waves className="w-5 h-5 text-pacific-blue-600" aria-hidden="true" />Coastal.</span>
           <nav className="hidden md:flex items-center space-x-8 text-sm text-lavender-grey-600">
+            <Link href="/" className="hover:text-lavender-grey-950 transition-colors">Inicio</Link>
             <Link href="/properties" className="hover:text-lavender-grey-950 transition-colors">Propiedades</Link>
             <a href="#areas" className="hover:text-lavender-grey-950 transition-colors">Zonas</a>
             <a href="#vision" className="hover:text-lavender-grey-950 transition-colors">Nosotros</a>
