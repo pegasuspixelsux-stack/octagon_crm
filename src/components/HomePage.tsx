@@ -8,6 +8,7 @@ import { fallbackProperties, type HeroSlide, type HomeProperty } from '@/src/lib
 import { whatsappUrl } from '@/src/utils/format';
 import { zones } from '@/src/lib/zones';
 import SiteFooter from '@/src/components/SiteFooter';
+import { PublicBottomNav } from '@/src/components/PublicChrome';
 import PropertyImage from '@/src/components/PropertyImage';
 import {
   ArrowUpRight,
@@ -730,34 +731,7 @@ export default function CoastalWebHome({
 
       <SiteFooter />
 
-      {/* Spacer so the floating bottom nav never covers the footer */}
-      <div className="h-24 md:hidden bg-lavender-grey-950" aria-hidden="true" />
-
-      {/* --- MOBILE FLOATING BOTTOM NAV --- */}
-      <nav
-        aria-label="Navegación principal"
-        className="md:hidden fixed left-4 right-4 bottom-[calc(max(1rem,env(safe-area-inset-bottom))-10px)] z-50 rounded-full bg-white/20 backdrop-blur-xl backdrop-saturate-150 shadow-[0_8px_32px_rgba(16,15,21,0.25),inset_0_1px_0_rgba(255,255,255,0.45)] border border-white/40"
-      >
-        <ul className="grid grid-cols-5 h-16 px-2">
-          {[
-            { href: '/', label: 'Inicio', Icon: Home },
-            { href: '/properties', label: 'Propiedades', Icon: Key },
-            { href: '/properties?advanced', label: 'Buscar', Icon: Search },
-            { href: '#areas', label: 'Zonas', Icon: Compass },
-            { href: '#contact', label: 'Contacto', Icon: MessageCircle },
-          ].map(({ href, label, Icon }) => (
-            <li key={label} className="flex items-center justify-center">
-              <a
-                href={href}
-                aria-label={label}
-                className="w-12 h-12 rounded-full flex items-center justify-center text-lavender-grey-950/70 hover:text-lavender-grey-950 active:bg-white/40 active:text-lavender-grey-950 transition-colors"
-              >
-                <Icon className="w-5 h-5" aria-hidden="true" />
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      <PublicBottomNav />
 
     </div>
   );

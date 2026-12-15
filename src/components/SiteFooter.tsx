@@ -1,12 +1,13 @@
 import Link from 'next/link';
 import { Waves } from 'lucide-react';
+import FitWordmark from './FitWordmark';
 
 const linkClass = 'hover:text-white transition-colors';
 
 /** The four-column site footer, shared by the homepage and the property pages. */
 export default function SiteFooter() {
   return (
-    <footer className="bg-lavender-grey-950 text-lavender-grey-50 py-32 px-6">
+    <footer className="bg-pacific-blue-800 text-lavender-grey-50 py-32 md:pb-[10px] px-6">
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
         {/* Column 1: Brand */}
         <div className="space-y-4">
@@ -50,12 +51,9 @@ export default function SiteFooter() {
         </div>
       </div>
 
-      {/* Wordmark: only the top three quarters show, cut flat on the line above the bottom bar */}
-      <div
-        className="max-w-7xl mx-auto h-[0.75em] overflow-hidden text-[22vw] md:text-[18vw] lg:text-[14rem] select-none"
-        aria-hidden="true"
-      >
-        <p className="leading-none font-semibold tracking-tighter text-white/25 text-center">Coastal</p>
+      {/* Wordmark: spans the full width; only the top three quarters show, cut flat on the line below */}
+      <div className="max-w-7xl mx-auto">
+        <FitWordmark text="Coastal" />
       </div>
 
       {/* Bottom Bar */}

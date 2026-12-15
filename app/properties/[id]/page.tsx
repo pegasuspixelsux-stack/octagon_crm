@@ -9,7 +9,7 @@ import { IK, ikUrl } from '@/src/utils/imagekit';
 import { sampleProperties } from '@/src/data/sampleProperties';
 import PropertyCarousel from '@/src/components/PropertyCarousel';
 import PropertyContactCard from '@/src/components/PropertyContactCard';
-import { PublicHeader } from '@/src/components/PublicChrome';
+import { PublicBottomNav, PublicHeader } from '@/src/components/PublicChrome';
 import SimilarProperties from '@/src/components/SimilarProperties';
 import SiteFooter from '@/src/components/SiteFooter';
 
@@ -162,6 +162,7 @@ export default async function PropertyPage({ params }: Props) {
       <SimilarProperties properties={similar} />
 
       <SiteFooter />
+      <PublicBottomNav />
     </div>
   );
 }

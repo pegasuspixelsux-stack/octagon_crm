@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { fallbackProperties, loadHomeData } from '@/src/lib/homeData';
 import PropertiesList from '@/src/components/PropertiesList';
-import { PublicHeader } from '@/src/components/PublicChrome';
+import { PublicBottomNav, PublicHeader } from '@/src/components/PublicChrome';
 import RecommendedProperties from '@/src/components/RecommendedProperties';
 import SiteFooter from '@/src/components/SiteFooter';
 
@@ -55,6 +55,7 @@ export default async function PropertiesPage({ searchParams }: Props) {
         cardWidth="w-[62%] sm:w-[calc(33.333%-16px)] lg:w-[calc(20%-19.2px)]"
       />
       <SiteFooter />
+      <PublicBottomNav />
     </div>
   );
 }
