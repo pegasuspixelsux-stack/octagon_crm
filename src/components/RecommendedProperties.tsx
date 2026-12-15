@@ -12,12 +12,15 @@ export default function RecommendedProperties({
   eyebrow = 'También le puede interesar',
   className = 'pb-28 md:pb-40',
   maxWidth = 'max-w-7xl',
+  cardWidth = 'w-[82%] sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]',
 }: {
   properties: HomeProperty[];
   title?: string;
   eyebrow?: string;
   className?: string;
   maxWidth?: string;
+  /** Tailwind width classes for each slide (controls how many show at once). */
+  cardWidth?: string;
 }) {
   const track = useRef<HTMLUListElement>(null);
   const [canPrev, setCanPrev] = useState(false);
@@ -81,7 +84,7 @@ export default function RecommendedProperties({
         className="flex gap-6 overflow-x-auto snap-x snap-mandatory pb-2 -mx-6 px-6 scroll-px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {properties.map((p) => (
-          <li key={p.id} className="snap-start shrink-0 w-[82%] sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]">
+          <li key={p.id} className={`snap-start shrink-0 ${cardWidth}`}>
             {/* Plain anchor on purpose: a full page load works on every browser, including iPhones. */}
             <a href={p.href ?? '/properties'} aria-label={`Ver ${p.title}`} className="group block">
               <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-lavender-grey-100">
@@ -90,7 +93,7 @@ export default function RecommendedProperties({
                     src={p.image}
                     alt={`${p.title}, ${p.location}`}
                     variant="card"
-                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 82vw"
+                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 40vw, 70vw"
                   />
                 </div>
                 <span className="absolute top-4 left-4 bg-white/90 backdrop-blur-md text-black text-xs font-semibold px-3 py-1 rounded-full shadow-sm">

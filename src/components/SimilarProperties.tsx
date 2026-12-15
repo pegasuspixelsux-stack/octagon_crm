@@ -7,7 +7,7 @@ import { formatMoney } from '../utils/format';
 export default function SimilarProperties({ properties }: { properties: Property[] }) {
   if (!properties.length) return null;
 
-  const items: HomeProperty[] = properties.slice(0, 8).map((p) => ({
+  const items: HomeProperty[] = properties.slice(0, 5).map((p) => ({
     id: p.id,
     href: `/properties/${p.id}`,
     title: p.title,
@@ -27,6 +27,7 @@ export default function SimilarProperties({ properties }: { properties: Property
         eyebrow="¿Seguís explorando? Descubrí otras residencias seleccionadas en la costa."
         title="Otras opciones que te pueden interesar"
         className="pt-16 md:pt-20 pb-28 md:pb-40"
+        cardWidth="w-[62%] sm:w-[calc(33.333%-16px)] lg:w-[calc(20%-19.2px)]"
       />
     </div>
   );
